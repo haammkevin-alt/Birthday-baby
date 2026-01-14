@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Oluwatofunmi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  max-width: 380px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  animation: pop 1s ease;
+}
+
+@keyframes pop {
+  0% {transform: scale(0.5); opacity:0;}
+  100% {transform: scale(1); opacity:1;}
+}
+
+h1 {
+  color: #ff3f6c;
+}
+
+p {
+  color: #555;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #ff3f6c;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e62e5c;
+}
+
+img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 15px 0;
+  border: 5px solid #ff7eb3;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-120vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music with visible controls -->
+<audio controls loop>
+  <source src="your_music.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <div class="card">
+    <h1>🎉 Happy Birthday 🎉</h1>
+    <h2>OLUWATOFUNMI ❤️</h2>
+    <p>
+      Today the world became brighter because <b>YOU</b> were born 💕
+    </p>
+    <button onclick="nextPage('page2')">Open Your Gift 🎁</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2" style="display:none;">
+  <div class="card">
+    <h1>My Beautiful Queen 👑</h1>
+    <img src="your_photo.jpg" alt="Oluwatofunmi">
+    <p>
+      Your smile lights up my darkest days ✨  
+      Your love fills my heart with joy 💖  
+      You are truly one of a kind.
+    </p>
+    <button onclick="nextPage('page3')">Read My Letter 💌</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3" style="display:none;">
+  <div class="card">
+    <h1>A Love Letter 💕</h1>
+    <p>
+      Dear Oluwatofunmi,<br><br>
+      Loving you is the easiest and most beautiful thing I have ever done.
+      You inspire me, comfort me, and make me want to be better every day.
+      <br><br>
+      On your birthday, I pray your life overflows with happiness, peace,
+      success, and endless love 💗
+      <br><br>
+      I’m so grateful for you… today and always.
+    </p>
+    <button onclick="nextPage('page4')">Final Surprise 💝</button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4" style="display:none;">
+  <div class="card">
+    <h1>I Love You ❤️</h1>
+    <p>
+      Happy Birthday, my love 🎂🎉  
+      You mean more to me than words can ever express.
+    </p>
+    <p>Forever yours 💞</p>
+  </div>
+</section>
+
+<script>
+function nextPage(id) {
+  document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+  document.getElementById(id).style.display = "flex";
+}
+
+// Floating hearts animation
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
